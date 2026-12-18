@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BATALIA</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#100d17;color:white;
+ font-family:Arial,sans-serif;text-align:center;
+}
+header{padding:25px;background:#1d1428}
+h1{color:#c49aff;letter-spacing:7px;font-size:36px}
+.subtitle{color:#a99ab9}
+.coins{color:#ffd76a;font-size:20px;margin:20px}
+main{padding:20px}
+button{
+ background:#492b65;color:white;border:1px solid #a477ca;
+ padding:15px;border-radius:12px;font-size:16px;
+ margin:6px;cursor:pointer;
+}
+button:active{transform:scale(.97)}
+.cards{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.card{
+ width:145px;background:#261b32;border:2px solid #8956b2;
+ border-radius:14px;padding:12px;margin:5px;
+}
+.art{font-size:52px;padding:15px}
+.card h3{color:#d8b5ff}
+.stats{color:#ffd76a}
+#message{color:#d8b5ff;margin:20px}
+</style>
+</head>
+<body>
+<header>
+<h1>BATALIA</h1>
+<div class="subtitle">DARK FANTASY CARD GAME</div>
+</header>
+<div class="coins">🪙 Coins: <span id="coins">100</span></div>
+<main>
+<h2>Welcome, Warrior!</h2>
+<p>Enter the world of darkness.</p>
+
+<h2>⚔️ Your Collection</h2>
+<div class="cards" id="cards"></div>
+
+<h2>🔮 Summon</h2>
+<p>Summon a random demon for 30 coins.</p>
+<button onclick="summon()">SUMMON CARD</button>
+
+<h2>⚔️ Battle</h2>
+<button onclick="battle()">FIGHT A MONSTER</button>
+
+<div id="message">Your adventure begins...</div>
+</main>
+
+<script>
+let coins=100;
+let cards=[
+{name:"Shadow Demon",emoji:"👹",attack:15,hp:30},
+{name:"Dark Knight",emoji:"💀",attack:20,hp:40},
+{name:"Lost Soul",emoji:"👻",attack:10,hp:20}
+];
+
+const monsters=[
+{name:"Night Beast",emoji:"🐺",hp:25},
+{name:"Hell Demon",emoji:"😈",hp:40},
+{name:"Dark Dragon",emoji:"🐉",hp:60}
+];
+
+function render(){
+document.getElementById("coins").textContent=coins;
+document.getElementById("cards").innerHTML=cards.map(c=>
+`<div class="card">
+<div class="art">${c.emoji}</div>
+<h3>${c.name}</h3>
+<div class="stats">⚔️ ${c.attack} | ❤️ ${c.hp}</div>
+</div>`).join("");
+}
+function summon(){
+if(coins<30){
+message("Not enough coins!");
+return;
+}
+coins-=30;
+let c=cards[Math.floor(Math.random()*cards.length)];
+cards.push({...c});
+message("You summoned: "+c.name+"!");
+render();
+}
+function battle(){
+if(cards.length===0){
+message("Summon a card first!");
+return;
+}
+let c=cards[Math.floor(Math.random()*cards.length)];
+let m=monsters[Math.floor(Math.random()*monsters.length)];
+if(c.attack>=m.hp/2){
+let reward=25;
+coins+=reward;
+message(c.name+" defeated "+m.name+"! +"+reward+" coins!");
+}else{
+message(c.name+" lost against "+m.name+". Train and try again!");
+}
+render();
+}
+function message(t){
+document.getElementById("message").textContent=t;
+}
+render();
+</script>
+</body>
+</html>
